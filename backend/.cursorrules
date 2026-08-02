@@ -1,0 +1,7 @@
+Project: KitcheNazo Backend
+Stack: NestJS, TypeScript, PostgreSQL
+Rules:
+- Always use strict TypeScript typing.
+- Follow NestJS Domain-Driven Design (Modules, Controllers, Services).
+- Do not use generic names; use domain-specific names (e.g., KitchenService, DriverController).
+- Always use async/await for database operations.

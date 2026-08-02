@@ -1,0 +1,15 @@
+
+GET http://localhost:3000
+
+###
+
+
+POST http://localhost:3000/users/register
+Content-Type: application/json
+
+{
+  "email": "test-rest2@example.com",
+  "password": "password123",
+  "firstName": "Test",
+  "lastName": "User"
+}

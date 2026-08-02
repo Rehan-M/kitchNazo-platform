@@ -1,0 +1,16 @@
+export const colors = {
+  brand: '#E85D04',
+  brandSoft: '#FFF1E8',
+  slate: '#1A1A1A',
+  slateMuted: '#5C5C5C',
+  slateSoft: '#8A8A8A',
+  border: '#F0E6DE',
+  background: '#FFF9F5',
+  white: '#FFFFFF',
+  open: '#2E9E44',
+  closed: '#D62828',
+  driverBlue: '#2563EB',
+  driverBlueGlow: 'rgba(37, 99, 235, 0.35)',
+  danger: '#B91C1C',
+  success: '#166534',
+} as const;

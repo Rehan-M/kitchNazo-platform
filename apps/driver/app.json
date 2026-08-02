@@ -1,0 +1,50 @@
+{
+  "expo": {
+    "name": "KitchNazo Driver",
+    "slug": "kitchenazo-driver",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "kitchenazo-driver",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "com.kitchenazo.driver",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "KitchNazo Driver uses your location to show nearby kitchens and navigate deliveries."
+      }
+    },
+    "android": {
+      "package": "com.kitchenazo.driver",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyBrZGwo0gHUyIW484RiFtO6-zehkkkY2ec"
+        }
+      }
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow KitchNazo Driver to use your location for deliveries."
+        }
+      ],
+      [
+        "react-native-maps",
+        {
+          "androidGoogleMapsApiKey": "AIzaSyBrZGwo0gHUyIW484RiFtO6-zehkkkY2ec",
+          "iosGoogleMapsApiKey": "AIzaSyBrZGwo0gHUyIW484RiFtO6-zehkkkY2ec"
+        }
+      ],
+      "expo-status-bar",
+      "expo-secure-store",
+      "expo-web-browser"
+    ],
+    "experiments": {
+      "tsconfigPaths": true
+    }
+  }
+}

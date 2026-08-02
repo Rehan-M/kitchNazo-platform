@@ -1,0 +1,67 @@
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  JoinColumn,
+  ManyToOne,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn,
+} from 'typeorm';
+import { OrderStatus } from '../../common/enums/order-status.enum';
+import { Driver } from '../../drivers/entities/driver.entity';
+import { Kitchen } from '../../kitchens/entities/kitchen.entity';
+import { User } from '../../users/entities/user.entity';
+
+@Entity('orders')
+export class Order {
+  @PrimaryGeneratedColumn('uuid')
+  id: string;
+
+  @Column({ name: 'customer_id', type: 'uuid' })
+  customerId: string;
+
+  @ManyToOne(() => User, (user) => user.orders, { onDelete: 'CASCADE' })
+  @JoinColumn({ name: 'customer_id' })
+  customer: User;
+
+  @Column({ name: 'kitchen_id', type: 'uuid' })
+  kitchenId: string;
+
+  @ManyToOne(() => Kitchen, (kitchen) => kitchen.orders, {
+    onDelete: 'CASCADE',
+  })
+  @JoinColumn({ name: 'kitchen_id' })
+  kitchen: Kitchen;
+
+  @Column({ name: 'driver_id', type: 'uuid', nullable: true })
+  driverId: string | null;
+
+  @ManyToOne(() => Driver, (driver) => driver.orders, {
+    onDelete: 'SET NULL',
+    nullable: true,
+  })
+  @JoinColumn({ name: 'driver_id' })
+  driver: Driver | null;
+
+  @Column({
+    type: 'enum',
+    enum: OrderStatus,
+    default: OrderStatus.PENDING,
+  })
+  status: OrderStatus;
+
+  @Column({ name: 'total_amount', type: 'decimal', precision: 10, scale: 2 })
+  totalAmount: string;
+
+  @Column({ name: 'delivery_address', type: 'varchar', length: 500 })
+  deliveryAddress: string;
+
+  @Column({ type: 'text', nullable: true })
+  notes: string | null;
+
+  @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
+  createdAt: Date;
+
+  @UpdateDateColumn({ name: 'updated_at', type: 'timestamptz' })
+  updatedAt: Date;
+}

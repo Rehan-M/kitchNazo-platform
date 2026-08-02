@@ -1,0 +1,61 @@
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  JoinColumn,
+  OneToMany,
+  OneToOne,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn,
+} from 'typeorm';
+import { User } from '../../users/entities/user.entity';
+import { Order } from '../../orders/entities/order.entity';
+
+@Entity('drivers')
+export class Driver {
+  @PrimaryGeneratedColumn('uuid')
+  id: string;
+
+  @Column({ name: 'user_id', type: 'uuid', unique: true })
+  userId: string;
+
+  @OneToOne(() => User, (user) => user.driverProfile, { onDelete: 'CASCADE' })
+  @JoinColumn({ name: 'user_id' })
+  user: User;
+
+  @Column({ name: 'vehicle_type', type: 'varchar', length: 50, nullable: true })
+  vehicleType: string | null;
+
+  @Column({ name: 'license_plate', type: 'varchar', length: 20, nullable: true })
+  licensePlate: string | null;
+
+  @Column({ name: 'is_available', type: 'boolean', default: false })
+  isAvailable: boolean;
+
+  @Column({
+    name: 'current_latitude',
+    type: 'decimal',
+    precision: 10,
+    scale: 8,
+    nullable: true,
+  })
+  currentLatitude: string | null;
+
+  @Column({
+    name: 'current_longitude',
+    type: 'decimal',
+    precision: 11,
+    scale: 8,
+    nullable: true,
+  })
+  currentLongitude: string | null;
+
+  @OneToMany(() => Order, (order) => order.driver)
+  orders: Order[];
+
+  @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
+  createdAt: Date;
+
+  @UpdateDateColumn({ name: 'updated_at', type: 'timestamptz' })
+  updatedAt: Date;
+}

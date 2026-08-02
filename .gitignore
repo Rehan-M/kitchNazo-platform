@@ -1,0 +1,53 @@
+# =========================
+# 1. Environment Variables
+# =========================
+**/.env
+**/.env.*
+!**/.env.example
+
+# =========================
+# 2. Node Dependencies
+# =========================
+**/node_modules/
+npm-debug.log
+yarn-error.log
+yarn-debug.log
+pnpm-debug.log
+
+# =========================
+# 3. NestJS (Backend)
+# =========================
+backend/dist/
+backend/.nest/
+backend/coverage/
+
+# =========================
+# 4. Next.js (Web)
+# =========================
+web/.next/
+web/out/
+web/build/
+web/.swc/
+
+# =========================
+# 5. Expo / React Native (Mobile & Driver)
+# =========================
+**/.expo/
+**/web-build/
+**/expo-env.d.ts
+# Native folders (if you are using Expo Go/managed workflow, these are auto-generated)
+**/android/
+**/ios/
+# Mobile build/keystore secrets
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+
+# =========================
+# 6. IDEs and OS Files
+# =========================
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
